@@ -23,36 +23,51 @@ router.post(
     auth,
     uploadHealth.single("record"),
     async (req, res) => {
+        try {
+            // If file was rejected due to invalid type
+            if (req.fileValidationError || req.invalidFile) {
+                return res.send(`
+                    <script>
+                        alert("Invalid file type. Please upload PDF, JPG, or PNG files only.");
+                        window.location.href = "/dashboard/records";
+                    </script>
+                `);
+            }
 
-       ;
+            // If no file selected
+            if (!req.file) {
+                return res.send(`
+                    <script>
+                        alert("Please select a file to upload.");
+                        window.location.href = "/dashboard/records";
+                    </script>
+                `);
+            }
 
-        // If file was rejected due to invalid type
-        if (req.fileValidationError) {
-            return res.send("Invalid file type");
-        }
-
-        // If no file selected
-        if (!req.file) {
-            return res.send("Please upload a valid file");
-        }
-
-        await User.updateOne(
-            { _id: res.locals.user.id },
-            {
-                $push: {
-                    healthRecords: {
-                        filename: req.file.filename,
-                        originalName: req.file.originalname,
-                        description: req.body.description || "",
-                        uploadedAt: new Date()
+            await User.updateOne(
+                { _id: res.locals.user.id },
+                {
+                    $push: {
+                        healthRecords: {
+                            filename: req.file.filename,
+                            originalName: req.file.originalname,
+                            description: req.body.description || "",
+                            uploadedAt: new Date()
+                        }
                     }
                 }
-            }
-        );
-        console.log("DESCRIPTION RECEIVED:", req.body.description);
+            );
 
-
-        res.redirect("/dashboard/records");
+            res.redirect("/dashboard/records");
+        } catch (error) {
+            console.error("Error uploading health record:", error);
+            res.status(500).send(`
+                <h2>Upload Error</h2>
+                <p>There was an error uploading your file. Please try again.</p>
+                <p>Error: ${error.message}</p>
+                <a href="/dashboard/records">Go back</a>
+            `);
+        }
     }
 );
 
