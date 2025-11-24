@@ -12,28 +12,46 @@ function blockDoctor(req, res, next) {
 
 // Show all doctors (ONLY USERS / GUESTS)
 router.get("/therapists", async (req, res) => {
-    const { specialization } = req.query;
+    try {
+        const { specialization } = req.query;
 
-    let filter = {};
-    if (specialization && specialization.trim() !== "") {
-        filter.specialization = specialization;
+        let filter = {};
+        if (specialization && specialization.trim() !== "") {
+            filter.specialization = specialization;
+        }
+
+        const doctors = await Doctor.find(filter).maxTimeMS(5000);
+
+        res.render("therapists", {
+            doctors,
+            specialization
+        });
+    } catch (error) {
+        console.error("Error loading therapists page:", error);
+        res.status(500).send(`
+            <h2>Error Loading Page</h2>
+            <p>There was an error connecting to the database. Please try again.</p>
+            <a href="/">Go back to Home</a>
+        `);
     }
-
-    const doctors = await Doctor.find(filter);
-
-    res.render("therapists", {
-        doctors,
-        specialization
-    });
 });
 
 
 // Doctor profile page
 router.get("/doctor/:id", blockDoctor, async (req, res) => {
-    const doctor = await Doctor.findById(req.params.id);
-    if (!doctor) return res.send("Doctor not found");
+    try {
+        const doctor = await Doctor.findById(req.params.id).maxTimeMS(5000);
+        if (!doctor) return res.send("Doctor not found");
 
-    res.render("doctor-profile", { doctor });
+        res.render("doctor-profile", { doctor });
+    } catch (error) {
+        console.error("Error loading doctor profile:", error);
+        res.status(500).send(`
+            <h2>Error Loading Page</h2>
+            <p>There was an error connecting to the database. Please try again.</p>
+            <a href="/therapists">Go back to Doctors</a>
+        `);
+    }
 });
 
 module.exports = router;

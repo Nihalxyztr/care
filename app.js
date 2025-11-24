@@ -38,16 +38,14 @@ app.use(cookieParser());
 const MONGODB_URI = process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/careconnect";
 
 mongoose.connect(MONGODB_URI, {
-  serverSelectionTimeoutMS: 5000, // Timeout after 5s instead of 10s
-  socketTimeoutMS: 45000, // Close sockets after 45s of inactivity
+  serverSelectionTimeoutMS: 10000, // 10 seconds
+  socketTimeoutMS: 45000, // 45 seconds
+  connectTimeoutMS: 10000, // 10 seconds
 })
-  .then(() => console.log("✅ MongoDB Connected to:", MONGODB_URI.includes('mongodb+srv') ? 'MongoDB Atlas' : 'Local MongoDB'))
+  .then(() => console.log("✅ MongoDB Connected"))
   .catch(err => {
-    console.log("❌ MongoDB Connection Error:", err.message);
-    console.log("💡 Check your .env file and MongoDB Atlas settings:");
-    console.log("   1. Verify MONGODB_URI is correct");
-    console.log("   2. Check if your IP is whitelisted in Atlas");
-    console.log("   3. Verify username/password are correct");
+    console.log("❌ MongoDB Error:", err.message);
+    console.log("💡 Check MongoDB Atlas connection and IP whitelist");
   });
 
 /* =====================================

@@ -45,40 +45,49 @@ function validateDate(dateString) {
    BOOK APPOINTMENT (GET)
 ===================================================== */
 router.get("/book-appointment", auth, blockDoctor, async (req, res) => {
-    const doctors = await Doctor.find({});
-    const selectedDoctor = req.query.doctor || null;
-    const selectedDate = req.query.date || null;
+    try {
+        const doctors = await Doctor.find({}).maxTimeMS(5000); // 5 second timeout
+        const selectedDoctor = req.query.doctor || null;
+        const selectedDate = req.query.date || null;
 
-    let availableSlots = TIME_SLOTS;
+        let availableSlots = TIME_SLOTS;
 
-    if (selectedDate) {
-        const err = validateDate(selectedDate);
-        if (err) {
-            return res.send(`
-                <script>
-                    alert("${err}");
-                    window.location.href = "/book-appointment";
-                </script>
-            `);
+        if (selectedDate) {
+            const err = validateDate(selectedDate);
+            if (err) {
+                return res.send(`
+                    <script>
+                        alert("${err}");
+                        window.location.href = "/book-appointment";
+                    </script>
+                `);
+            }
         }
-    }
 
-    if (selectedDoctor && selectedDate) {
-        const booked = await Appointment.find({
-            doctor: selectedDoctor,
-            date: selectedDate
+        if (selectedDoctor && selectedDate) {
+            const booked = await Appointment.find({
+                doctor: selectedDoctor,
+                date: selectedDate
+            }).maxTimeMS(5000);
+
+            const bookedTimes = booked.map(a => a.time);
+            availableSlots = TIME_SLOTS.filter(slot => !bookedTimes.includes(slot));
+        }
+
+        res.render("book-appointment", {
+            doctors,
+            selectedDoctor,
+            selectedDate,
+            availableSlots
         });
-
-        const bookedTimes = booked.map(a => a.time);
-        availableSlots = TIME_SLOTS.filter(slot => !bookedTimes.includes(slot));
+    } catch (error) {
+        console.error("Error loading book-appointment page:", error);
+        res.status(500).send(`
+            <h2>Error Loading Page</h2>
+            <p>There was an error connecting to the database. Please try again.</p>
+            <a href="/dashboard">Go back to Dashboard</a>
+        `);
     }
-
-    res.render("book-appointment", {
-        doctors,
-        selectedDoctor,
-        selectedDate,
-        availableSlots
-    });
 });
 
 /* =====================================================
