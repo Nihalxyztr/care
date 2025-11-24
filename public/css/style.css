@@ -1,0 +1,836 @@
+/* ===== Reset ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html, body {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* ===== Header ===== */
+header {
+  background: #ffffff; 
+  padding: 10px 8%;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+}
+
+nav{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav img{
+    width: 120px;
+}
+
+nav ul{
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+nav ul a{
+    text-decoration: none;
+    color:#0077b6;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+nav ul a:hover{
+    color: #023e8a;
+    transform: translateY(-2px);
+}
+
+/* ===== Motto Section ===== */
+.motto {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;   
+  align-items: center;       
+  height: 35vh;              
+  text-align: center;
+  background: linear-gradient(to right, #caf0f8, #ffffff);
+  padding: 20px;
+  border-bottom-left-radius: 50% 10%;
+  border-bottom-right-radius: 50% 10%;
+}
+
+.motto h1 {
+  font-size: 3rem;
+  color: #0077b6;
+  font-weight: bold;
+  text-shadow: 2px 2px 6px rgba(0,0,0,0.15);
+  margin-bottom: 15px;
+}
+
+.motto p {
+  font-size: 1.2rem;
+  color: #023e8a;
+  margin-bottom: 20px;
+}
+
+.motto .btn-primary {
+  padding: 12px 30px;
+  background: #0077b6;
+  color: white;
+  border-radius: 50px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.motto .btn-primary:hover {
+  background: #023e8a;
+  transform: translateY(-3px);
+}
+
+/* ===== Services Section ===== */
+.services {
+  text-align: center;
+  padding: 80px 8%;
+  background: #f9f9f9;
+}
+
+.services h2 {
+  font-size: 2.5rem;
+  margin-bottom: 50px;
+  color: #0077b6;
+}
+
+.service-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.service {
+  flex: 1 1 250px;
+  max-width: 300px;
+  background: #ffffff;
+  padding: 25px 20px;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  transition: 0.3s ease;
+  text-align: center;
+}
+
+.service:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+.service h3 {
+  margin-bottom: 15px;
+  color: #0077b6;
+}
+
+.service p {
+  color: #555;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+
+/* ===== Footer ===== */
+main {
+  flex: 1;
+}
+
+footer {
+  background: #0077b6;
+  color: #fff;
+  text-align: center;
+  padding: 20px;
+  
+}
+
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+    .service-list {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
+ /* doctor search*/
+.section-title {
+  text-align: center;
+  color: #0077b6;
+  font-size: 2.5rem;
+  margin-bottom: 30px;
+  font-weight: 700;
+}
+
+.search-container {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+#doctorSearch {
+  width: 80%;
+  max-width: 500px;
+  padding: 12px 20px;
+  border-radius: 25px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  outline: none;
+  transition: 0.3s;
+}
+
+#doctorSearch:focus {
+  border-color: #0077b6;
+  box-shadow: 0 0 8px rgba(0, 119, 182, 0.3);
+}
+
+/* Flex layout for doctor cards */
+.doctor-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+}
+
+.doctor-card {
+  flex: 1 1 250px;
+  max-width: 300px;
+  background: #fff;
+  padding: 30px 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  transition: all 0.3s ease;
+  border: 1px solid #f0f0f0;
+}
+
+.doctor-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.doctor-card h3 {
+  margin-bottom: 20px;
+  color: #0077b6;
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.doctor-card p {
+  color: #555;
+  font-size: 1rem;
+  line-height: 1.8;
+  margin: 12px 0;
+}
+
+/* Make doctor card buttons professional */
+.doctor-card .btn-primary {
+  padding: 10px 24px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  display: inline-block;
+  margin-top: 20px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  background: #0077b6;
+  color: white;
+  border: none;
+}
+
+.doctor-card .btn-primary:hover {
+  background: #023e8a;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 119, 182, 0.3);
+}
+
+
+
+
+/* Auth page styling */
+.auth-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+  background: #f4f8fb;
+  padding: 20px;
+}
+/* ===== Enable scrolling & fix overlap without changing design ===== */
+
+/* allow page to scroll normally */
+body {
+  overflow-y: auto !important;
+}
+
+/* auth wrapper should start BELOW header */
+.auth-wrapper {
+  padding-top: 120px !important;   /* fix header overlap */
+  padding-bottom: 80px !important; /* fix footer overlap */
+  align-items: flex-start !important; 
+  min-height: auto !important;     /* lets content scroll */
+}
+
+/* responsive: keep same design but let it shrink slightly on small screens */
+@media (max-width: 480px) {
+  .auth-wrapper {
+    padding-top: 100px !important;
+    padding-bottom: 60px !important;
+  }
+
+  .auth-box {
+    width: 90%;
+  }
+}
+
+
+.auth-box {
+  background: #ffffff;
+  padding: 40px 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+}
+
+.auth-box h2 {
+  color: #0077b6;
+  margin-bottom: 25px;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.auth-form label {
+  margin-bottom: 6px;
+  font-weight: 500;
+  color: #333;
+}
+
+.auth-form input {
+  padding: 12px;
+  margin-bottom: 18px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+.auth-input,
+.auth-form select {
+  padding: 12px;
+  margin-bottom: 18px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  width: 100%;
+  outline: none;
+  background: white;
+}
+
+
+
+.auth-form button {
+  background-color: #0077b6;
+  color: #fff;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.auth-form button:hover {
+  background-color: #023e8a;
+}
+
+.auth-form p {
+  text-align: center;
+  margin-top: 15px;
+  color: #555;
+}
+
+.auth-form a {
+  color: #0077b6;
+  text-decoration: none;
+}
+
+.auth-form a:hover {
+  text-decoration: underline;
+}
+
+/* Dashboard Styling */
+.dashboard {
+  max-width: 600px;
+  margin: 50px auto;
+  text-align: center;
+  padding: 20px;
+}
+
+.dashboard-header {
+  
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.dashboard-header h2 {
+  color: #0077b6;
+  font-size: 1.6rem;
+}
+
+.btn-primary {
+  background-color: #0077b6;
+  color: white;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.btn-primary:hover {
+  background-color: #023e8a;
+}
+
+.appointments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+}
+
+.appointment-card {
+  width: 100%;
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  padding: 20px;
+  text-align: left;
+  transition: 0.3s;
+}
+
+.appointment-card:hover {
+  transform: scale(1.02);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+
+.appointment-card h3 {
+  color: #0077b6;
+  margin-bottom: 10px;
+}
+
+.btn-secondary {
+  display: inline-block;
+  background: #f1f1f1;
+  color: #0077b6;
+  padding: 6px 12px;
+  border-radius: 5px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.btn-secondary:hover {
+  background: #0077b6;
+  color: white;
+}
+
+.booking-form {
+  max-width: 400px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 30px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.booking-form input,
+.booking-form select,
+.booking-form button {
+  padding: 12px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+.booking-form button {
+  background-color: #007BFF;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  border: none;
+  transition: 0.3s;
+}
+
+.booking-form button:hover {
+  background-color: #0056b3;
+}
+
+/* Appointment Section */
+.appointment-section {
+    max-width: 550px;
+    margin: 50px auto; /* center the form */
+    padding: 40px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.section-title {
+    font-size: 2rem;
+    color: #0077b6;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.form-desc {
+    color: #555;
+    font-size: 1rem;
+    margin-bottom: 25px;
+}
+
+/* Appointment Form */
+.appointment-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    text-align: left;
+}
+
+.appointment-form label {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.appointment-form input,
+.appointment-form select,
+.appointment-form textarea {
+    padding: 12px;
+    font-size: 1rem;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    outline: none;
+    transition: all 0.3s ease;
+    font-family: inherit;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.appointment-form input:focus,
+.appointment-form select:focus,
+.appointment-form textarea:focus {
+    border-color: #0077b6;
+    box-shadow: 0 0 0 3px rgba(0, 119, 182, 0.1);
+}
+
+.appointment-form textarea {
+    resize: vertical;
+    min-height: 100px;
+    font-family: inherit;
+}
+
+/* Submit Button */
+.appointment-form button {
+    background-color: #0077b6;
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    transition: 0.3s;
+}
+
+.appointment-form button:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .appointment-section {
+        margin: 30px 15px;
+        padding: 20px;
+    }
+
+    .appointment-form input,
+    .appointment-form select,
+    .appointment-form button {
+        font-size: 0.95rem;
+    }
+}
+
+/* =========================================================
+   SAFE DASHBOARD CSS
+   This will NOT affect navbar, header, or any other pages.
+   Everything is scoped inside .dashboard-container
+   ========================================================= */
+
+.dashboard-container {
+    display: flex;
+    height: calc(100vh - 80px);
+    background: #f4f7fb;
+    font-family: Arial, sans-serif;
+}
+
+/* ================= SIDEBAR ================= */
+.sidebar {
+    width: 240px;
+    background: #ffffff;
+    border-right: 1px solid #dce3ed;
+    padding: 20px 0;
+    box-shadow: 2px 0 6px rgba(0, 0, 0, 0.05);
+}
+
+.sidebar h3 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 22px;
+    color: #0077b6;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar ul li {
+    margin: 8px 0;
+}
+
+.sidebar ul li a {
+    display: block;
+    padding: 12px 20px;
+    font-size: 16px;
+    color: #2d3e50;
+    text-decoration: none;
+    border-left: 4px solid transparent;
+    transition: 0.3s ease;
+}
+
+.sidebar ul li a:hover,
+.sidebar ul li a.active {
+    background: #e8f0ff;
+    border-left: 4px solid #2a63ff;
+    color: #2a63ff;
+}
+
+/* ================= CONTENT AREA ================= */
+.dashboard-content {
+    flex: 1;
+    padding: 30px;
+    overflow-y: auto;
+}
+
+.dashboard-content h1,
+.dashboard-content h2,
+.dashboard-content h3 {
+    color: #2d3e50;
+    margin-bottom: 20px;
+}
+
+/* ================= CARDS ================= */
+.dashboard-content .card {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+    margin-bottom: 20px;
+}
+
+.dashboard-content .card p {
+    color: #444;
+}
+
+/* ================= BUTTONS ================= */
+.dashboard-content .btn-primary {
+    background: #2a63ff;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.dashboard-content .btn-primary:hover {
+    background: #1745d4;
+}
+
+.dashboard-content .btn-secondary {
+    background: white;
+    border: 2px solid #2a63ff;
+    color: #2a63ff;
+    padding: 8px 15px;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.dashboard-content .btn-secondary:hover {
+    background: #2a63ff;
+    color: white;
+}
+
+/* ================= TABLES (safe) ================= */
+.dashboard-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.dashboard-content table th,
+.dashboard-content table td {
+    padding: 12px 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.dashboard-content table th {
+    background: #e8f0ff;
+    text-align: left;
+    color: #2a63ff;
+}
+
+.dash-title {
+  font-size: 24px;
+  margin-bottom: 20px;
+  color: #1a73e8;
+  font-weight: 600;
+}
+
+.no-appointments {
+  color: #777;
+  font-size: 16px;
+}
+
+.appointment-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.appointment-card {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid #e5e9f2;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.appointment-card:hover {
+  transform: translateY(-3px);
+  transition: 0.2s ease;
+}
+
+.rebook-btn {
+  display: inline-block;
+  margin-top: 12px;
+  background: #1a73e8;
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 8px;
+  text-decoration: none;
+}
+.profile-container {
+    max-width: 400px;
+    margin-top: 20px;
+}
+
+.profile-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.profile-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.profile-group label {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.doctor-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.btn-secondary {
+    background: #ddd;
+    padding: 8px 14px;
+    border-radius: 6px;
+    text-decoration: none;
+    color: #333;
+    font-weight: bold;
+}
+
+.search-filter-box {
+    display: flex;
+    justify-content: center;   /* center horizontally */
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    width: 100%;
+}
+
+
+.filter-icon {
+    background-color: #007bff;
+    color: white;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.filter-dropdown {
+    display: none;
+    background: white;
+    border: 1px solid #ccc;
+    padding: 10px;
+    border-radius: 6px;
+    width: 200px;
+    position: absolute;
+    margin-top: 5px;
+    z-index: 10;
+}
+
+.filter-dropdown.show-filter {
+    display: block;
+}
+
+.filter-dropdown button {
+    width: 100%;
+    padding: 8px;
+    margin: 4px 0;
+    border: none;
+    background: #f0f0f0;
+    cursor: pointer;
+}
+
+.filter-dropdown button:hover {
+    background: #e0e0e0;
+}
